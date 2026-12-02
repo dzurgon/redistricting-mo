@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redrawing Missouri</title>
+  <meta name="description" content="An interactive look at Missouri's 2025 mid-decade congressional map: what it would have done, how to measure it, and whether it is an outlier." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='7' height='7' fill='%232370cd'/%3E%3Crect x='9' width='7' height='7' fill='%23c4302f'/%3E%3Crect y='9' width='7' height='7' fill='%23c4302f'/%3E%3Crect x='9' y='9' width='7' height='7' fill='%23c4302f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">Redrawing Missouri</a>
+    <label class="election-picker">
+      <span>Votes from</span>
+      <select id="election" aria-label="Election used for all figures"></select>
+    </label>
+  </header>
+
+  <main>
+    <article>
+      <header class="hero">
+        <p class="kicker">A redistricting case study</p>
+        <h1>Redrawing Missouri</h1>
+        <p class="dek">In 2025, Missouri's legislature redrew the state's congressional map in the middle of the decade, a map voters then rejected. This article uses that fight to teach the tools of districting analysis: wasted votes, packing and cracking, Gridlandia-style abstractions, and ensembles of computer-drawn plans.</p>
+      </header>
+
+      <section id="story">
+        <h2>What happened</h2>
+        <p>Congressional districts are normally redrawn once a decade, after the census. Missouri drew its current map in 2022 from 2020 Census data. It elected six Republicans and two Democrats: Wesley Bell in St. Louis's 1st District and Emanuel Cleaver in Kansas City's 5th.</p>
+        <ol class="timeline">
+          <li><span class="when">2022</span> The legislature enacts a map from 2020 Census data (HB 2909). It is used in the 2022 and 2024 elections.</li>
+          <li><span class="when">Sept. 2025</span> In a special session, lawmakers pass a new map (HB 1), signed by Gov. Mike Kehoe on Sept. 28. It divides Kansas City among several districts and turns the 5th District from Democratic to Republican-leaning.</li>
+          <li><span class="when">Late 2025</span> Opponents gather signatures for a <em>referendum</em>, the Missouri Constitution's mechanism for putting a newly passed law to a popular vote before it takes effect.</li>
+          <li><span class="when">2026</span> Lawmakers sue to block the referendum. The Missouri Supreme Court upholds the voters' right to decide, and the 2022 map stays in force for the 2026 midterms.</li>
+          <li><span class="when">Nov. 2026</span> The referendum appears on the ballot as <strong>Proposition A</strong>. Voters reject the 2025 map, and the 2022 map stays.</li>
+        </ol>
+        <!-- TODO(author): add Prop A vote totals and court case citation. -->
+        <p>The 2025 map never governed an election. Because both maps were drawn from the same census data, we can still ask what it <em>would</em> have done, and how unusual it was compared to the many maps Missouri could have drawn.</p>
+        <p class="note">Every figure below uses real precinct-level votes from past statewide elections. Use the <b>Votes from</b> menu at the top to switch elections. The default is a composite of all statewide races from 2016–2020.</p>
+      </section>
+
+      <section id="gridlandia">
+        <h2>A primer: Gridlandia</h2>
+        <p>Before looking at Missouri, start with a toy state. <a href="https://mggg.org/metagraph/">Gridlandia</a> is a 5×5 grid of 25 voters who must be split into 5 districts of 5. Here 10 voters (40%) vote Blue and 15 vote Red. The voters never change; only the lines do.</p>
+        <div class="figure" id="fig-toy"></div>
+        <p>Two techniques do most of the work. <strong>Packing</strong> concentrates the other side's voters into a few districts they win by huge margins. <strong>Cracking</strong> spreads them thinly so they fall short everywhere. Both create <em>wasted votes</em>: any vote for a losing candidate, plus any vote for a winner beyond the 50% needed. The <strong>efficiency gap</strong> compares the two parties' wasted votes as a share of all votes cast.</p>
+      </section>
+
+      <section id="maps">
+        <h2>Two maps of Missouri</h2>
+        <p>Below, each precinct is shaded by its two-party vote, and the thick lines are congressional districts. Zoom in on Kansas City to see the central change: the 2022 map keeps most of the city in the 5th District, while the 2025 map divides it and joins each piece to large, heavily Republican rural areas.</p>
+        <div class="figure wide" id="fig-maps"></div>
+
+        <h3>The staircase</h3>
+        <p>Sort each plan's districts from most Republican to most Democratic and plot their vote shares. Under the 2022 map, two districts sit far above the 50% line. Under the 2025 map, the Kansas City district drops below 50% and joins a cluster of Republican-leaning seats. Kansas City's Democratic voters are cracked.</p>
+        <div class="figure" id="fig-staircase"></div>
+
+        <h3>By the numbers</h3>
+        <p>Each metric summarizes the staircase differently. With the composite votes, the efficiency gap roughly doubles under the 2025 map (switch elections to see how this varies). The mean−median gap actually <em>shrinks</em>, because the median district moves closer to the mean once the Kansas City seat is pulled down into the pack. No single number is a verdict. And notice that even the 2022 map scores as Republican-leaning. Is that the map, or Missouri's geography? The ensemble below answers that.</p>
+        <div class="figure" id="fig-metrics"></div>
+        <details class="figure">
+          <summary>District-by-district detail (votes, race, compactness)</summary>
+          <div id="fig-district-table" class="tables"></div>
+        </details>
+      </section>
+
+      <section id="mo-grid">
+        <h2>Missouri as Gridlandia</h2>
+        <p>Real maps are hard to compare by eye: rural districts are huge and urban districts are tiny, so geography hides where the people are. A Gridlandia abstraction fixes that. We fold Missouri into a grid of <em>equal-population</em> cells: first into horizontal bands with equal numbers of residents (north to south), then each band into equal-population cells (west to east). Each cell is shaded by how it votes and labeled with the district that holds most of its residents.</p>
+        <p>In the 5×5 version, every cell is about 4% of Missouri. Kansas City and St. Louis, nearly invisible on the real map, now take up whole cells. Under the 2022 map, the Kansas City cells in the upper left are labeled 5. Under the 2025 map, they belong to Districts 4 and 6, and the 5 moves south into redder cells. Switch to finer grids to see the same pattern in more detail.</p>
+        <div class="figure wide" id="fig-grid"></div>
+      </section>
+
+      <section id="outliers">
+        <h2>Is the 2025 map an outlier?</h2>
+        <p>Every metric above needs a baseline. Missouri's Democrats cluster in two cities, so even neutral maps tend to give them fewer seats than their vote share suggests. To separate geography from intent, we build an <strong>ensemble</strong>: a large set of valid maps drawn by a computer with no partisan data at all.</p>
+        <p>We use <a href="https://gerrychain.readthedocs.io/">GerryChain</a>'s ReCom algorithm. Starting from a random valid map, it repeatedly merges two neighboring districts and splits them again along a random spanning tree. Every map it records has equal population (within 1%), contiguous districts, and a mild preference for keeping counties whole. Then we ask where the enacted maps fall among these neutral alternatives.</p>
+        <div class="figure wide" id="fig-ensemble"></div>
+        <p>Read the box plot one column at a time. The gray boxes show what neutral maps usually produce for the most Republican district, the second most, and so on. When an enacted map's markers sit above the boxes for the safest districts and below them for competitive ones, the plan is packing and cracking more than geography alone explains.</p>
+      </section>
+
+      <section id="next">
+        <h2>Next: Texas and every state</h2>
+        <p>Missouri was not alone. Texas also redrew its map mid-decade before the 2026 midterms. The analysis pipeline behind this page treats the state as a parameter, so adding Texas, or any state, means supplying new input data, not writing new code.</p>
+      </section>
+
+      <section id="methods" class="methods">
+        <h2>Data and methods</h2>
+        <ul>
+          <li><b>Precincts and votes.</b> 2020 Census voting districts (VTDs) with population, voting-age population by race, and statewide election results (2016–2020) from the <a href="https://github.com/alarm-redist/census-2020">ALARM Project</a>, which reallocates <a href="https://dataverse.harvard.edu/dataverse/electionscience">VEST</a> precinct returns to 2020 VTDs.</li>
+          <li><b>2022 map.</b> Census TIGER/Line 118th Congress districts.</li>
+          <li><b>2025 map.</b> HB 1 (2025) district shapefile from the Missouri Spatial Data Information Service (MSDIS).</li>
+          <li><b>Assignment.</b> Each precinct is assigned to the district containing most of its area. Plans that split precincts are therefore approximated. <span id="split-note"></span></li>
+          <li><b>Metrics.</b> Two-party vote shares. Efficiency gap = (Dem wasted − Rep wasted) ÷ total votes. Mean−median = mean district Dem share − median. Partisan bias uses a uniform swing to 50%. Positive values favor Republicans throughout. Compactness uses Polsby–Popper (4π·area / perimeter²) on the official district shapes.</li>
+          <li><b>Gridlandia grid.</b> Precincts are binned by population into equal-population rows (by latitude), then equal-population columns within each row (by longitude). Cells are labeled with the plurality district by population.</li>
+          <li><b>Ensemble.</b> ReCom Markov chains (GerryChain), several independent chains from random seed plans, with burn-in, ±1% population tolerance, contiguity, and a county surcharge. The ensemble uses no partisan data. Results are precomputed; this page only reads static JSON.</li>
+          <li><b>Code.</b> All analysis lives in <code>analysis/</code>: <code>build_state.py</code> (maps, metrics, grid) and <code>ensemble.py</code> (outlier analysis), driven by a per-state config file.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <footer class="foot">
+    <p>Inspired by MGGG's <a href="https://mggg.org/metagraph/">Gridlandia</a>. Built with D3 and GerryChain.</p>
+  </footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

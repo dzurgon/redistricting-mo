@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+analysis/.venv/
+analysis/raw/
+analysis/build/*/ensemble/
+__pycache__/
+*.pyc

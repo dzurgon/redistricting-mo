@@ -1,0 +1,98 @@
+# Texas: same pipeline as Missouri, different inputs. No code changes needed.
+
+state = "tx"
+name = "Texas"
+fips = "48"
+n_districts = 38
+crs = "EPSG:3083"  # Texas Centric Albers Equal Area
+
+[sources.vtd_table]
+url = "https://raw.githubusercontent.com/alarm-redist/census-2020/main/census-vest-2020/tx_2020_vtd.csv"
+file = "vtd.csv"
+
+[sources.vtd_shapes]
+url = "https://www2.census.gov/geo/tiger/TIGER2020PL/LAYER/VTD/2020/tl_2020_48_vtd20.zip"
+file = "vtd20.zip"
+
+[[plans]]
+id = "2022"
+label = "2022 map"
+short = "2022"
+description = "Enacted in 2021 (PLANC2193). Used for the 2022 and 2024 elections."
+url = "https://www2.census.gov/geo/tiger/TIGER2022/CD/tl_2022_48_cd118.zip"
+file = "plan_2022.zip"
+district_field = "CD118FP"
+
+[[plans]]
+id = "2025"
+label = "2025 map (PLANC2333)"
+short = "2025"
+description = "Enacted mid-decade in the 89th Legislature, 2nd Called Session (August 2025)."
+url = "https://data.capitol.texas.gov/dataset/748c952b-e926-4f44-8d01-a738884b3ec8/resource/5712ebe1-d777-4d4a-b836-0534e17bca01/download/planc2333.zip"
+file = "plan_2025.zip"
+district_field = "District"
+
+[[elections]]
+id = "comp"
+label = "Composite 2016–20"
+dem = "ndv"
+rep = "nrv"
+
+[[elections]]
+id = "pre20"
+label = "2020 President"
+dem = "pre_20_dem_bid"
+rep = "pre_20_rep_tru"
+
+[[elections]]
+id = "uss20"
+label = "2020 U.S. Senate"
+dem = "uss_20_dem_heg"
+rep = "uss_20_rep_cor"
+
+[[elections]]
+id = "uss18"
+label = "2018 U.S. Senate"
+dem = "uss_18_dem_oro"
+rep = "uss_18_rep_cru"
+
+[[elections]]
+id = "gov18"
+label = "2018 Governor"
+dem = "gov_18_dem_val"
+rep = "gov_18_rep_abb"
+
+[[elections]]
+id = "pre16"
+label = "2016 President"
+dem = "pre_16_dem_cli"
+rep = "pre_16_rep_tru"
+
+[[places]]
+name = "Houston"
+lon = -95.37
+lat = 29.76
+
+[[places]]
+name = "Dallas"
+lon = -96.80
+lat = 32.78
+
+[[places]]
+name = "Austin"
+lon = -97.74
+lat = 30.27
+
+[[places]]
+name = "San Antonio"
+lon = -98.49
+lat = 29.42
+
+[grid]
+# 38 districts: 6x6 is the coarse Gridlandia view; finer grids show more structure.
+sizes = [[6, 6], [10, 19], [20, 38]]
+
+[ensemble]
+pop_tolerance = 0.01
+county_surcharge = 0.5
+burn_in = 1000

@@ -1,0 +1,133 @@
+{
+  "state": "mo",
+  "name": "Missouri",
+  "n_districts": 8,
+  "population": 6154913,
+  "ideal_pop": 769364.125,
+  "n_precincts": 4604,
+  "plans": [
+    {
+      "id": "2022",
+      "label": "2022 map",
+      "short": "2022",
+      "description": "Enacted in 2022 (HB 2909). Used for the 2022, 2024 and 2026 elections.",
+      "split_precinct_pop_share": 0.028193087375889797
+    },
+    {
+      "id": "2025",
+      "label": "2025 map (HB 1)",
+      "short": "2025",
+      "description": "Passed mid-decade in September 2025. Rejected by voters via Proposition A in November 2026.",
+      "split_precinct_pop_share": 0.10347489883285109
+    }
+  ],
+  "elections": [
+    {
+      "id": "comp",
+      "label": "Composite 2016\u201320"
+    },
+    {
+      "id": "pre20",
+      "label": "2020 President"
+    },
+    {
+      "id": "gov20",
+      "label": "2020 Governor"
+    },
+    {
+      "id": "uss18",
+      "label": "2018 U.S. Senate"
+    },
+    {
+      "id": "pre16",
+      "label": "2016 President"
+    },
+    {
+      "id": "uss16",
+      "label": "2016 U.S. Senate"
+    },
+    {
+      "id": "gov16",
+      "label": "2016 Governor"
+    }
+  ],
+  "statewide": {
+    "comp": {
+      "dem": 1164111,
+      "rep": 1584999,
+      "share": 0.42345014460499697
+    },
+    "pre20": {
+      "dem": 1253001,
+      "rep": 1718714,
+      "share": 0.4216422840009894
+    },
+    "gov20": {
+      "dem": 1225758,
+      "rep": 1720179,
+      "share": 0.41608411287031005
+    },
+    "uss18": {
+      "dem": 1112933,
+      "rep": 1254916,
+      "share": 0.47001846274903775
+    },
+    "pre16": {
+      "dem": 1071065,
+      "rep": 1594495,
+      "share": 0.40181607610348014
+    },
+    "uss16": {
+      "dem": 1300194,
+      "rep": 1378449,
+      "share": 0.48539271454932326
+    },
+    "gov16": {
+      "dem": 1277351,
+      "rep": 1433387,
+      "share": 0.4712188341329926
+    }
+  },
+  "places": [
+    {
+      "name": "Kansas City",
+      "lon": -94.58,
+      "lat": 39.1
+    },
+    {
+      "name": "St. Louis",
+      "lon": -90.2,
+      "lat": 38.63
+    },
+    {
+      "name": "Springfield",
+      "lon": -93.29,
+      "lat": 37.21
+    },
+    {
+      "name": "Columbia",
+      "lon": -92.33,
+      "lat": 38.95
+    }
+  ],
+  "grid_sizes": [
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      10,
+      16
+    ]
+  ],
+  "bounds": [
+    -95.774704,
+    35.995685,
+    -89.098968,
+    40.61363999999999
+  ]
+}

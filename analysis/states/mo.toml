@@ -1,0 +1,112 @@
+# State configuration. Adding a state = adding a file like this one.
+# Everything downstream (build_state.py, ensemble.py, the site) reads only this.
+
+state = "mo"
+name = "Missouri"
+fips = "29"
+n_districts = 8
+# Projected CRS (meters) used for area/compactness calculations.
+crs = "EPSG:26915"
+
+# Precinct (2020 VTD) table: population, VAP by race, and VEST election results
+# disaggregated to 2020 VTDs by the ALARM Project.
+[sources.vtd_table]
+url = "https://raw.githubusercontent.com/alarm-redist/census-2020/main/census-vest-2020/mo_2020_vtd.csv"
+file = "vtd.csv"
+
+[sources.vtd_shapes]
+url = "https://www2.census.gov/geo/tiger/TIGER2020PL/LAYER/VTD/2020/tl_2020_29_vtd20.zip"
+file = "vtd20.zip"
+
+[[plans]]
+id = "2022"
+label = "2022 map"
+short = "2022"
+description = "Enacted in 2022 (HB 2909). Used for the 2022, 2024 and 2026 elections."
+url = "https://www2.census.gov/geo/tiger/TIGER2022/CD/tl_2022_29_cd118.zip"
+file = "plan_2022.zip"
+district_field = "CD118FP"
+
+[[plans]]
+id = "2025"
+label = "2025 map (HB 1)"
+short = "2025"
+description = "Passed mid-decade in September 2025. Rejected by voters via Proposition A in November 2026."
+url = "https://www.arcgis.com/sharing/rest/content/items/ee1971b86cce43d4b92b5ce614866a18/data"
+file = "plan_2025.zip"
+district_field = "District"
+
+# Elections available in the VTD table. dem/rep are column names.
+# "comp" is ALARM's composite of all statewide races 2016-2020 (the default).
+[[elections]]
+id = "comp"
+label = "Composite 2016–20"
+dem = "ndv"
+rep = "nrv"
+
+[[elections]]
+id = "pre20"
+label = "2020 President"
+dem = "pre_20_dem_bid"
+rep = "pre_20_rep_tru"
+
+[[elections]]
+id = "gov20"
+label = "2020 Governor"
+dem = "gov_20_dem_gal"
+rep = "gov_20_rep_par"
+
+[[elections]]
+id = "uss18"
+label = "2018 U.S. Senate"
+dem = "uss_18_dem_mcc"
+rep = "uss_18_rep_haw"
+
+[[elections]]
+id = "pre16"
+label = "2016 President"
+dem = "pre_16_dem_cli"
+rep = "pre_16_rep_tru"
+
+[[elections]]
+id = "uss16"
+label = "2016 U.S. Senate"
+dem = "uss_16_dem_kan"
+rep = "uss_16_rep_blu"
+
+[[elections]]
+id = "gov16"
+label = "2016 Governor"
+dem = "gov_16_dem_kos"
+rep = "gov_16_rep_gre"
+
+# Places to call out on maps (lon, lat).
+[[places]]
+name = "Kansas City"
+lon = -94.58
+lat = 39.10
+
+[[places]]
+name = "St. Louis"
+lon = -90.20
+lat = 38.63
+
+[[places]]
+name = "Springfield"
+lon = -93.29
+lat = 37.21
+
+[[places]]
+name = "Columbia"
+lon = -92.33
+lat = 38.95
+
+[grid]
+# Gridlandia-style abstractions: rows x cols of equal-population cells.
+sizes = [[5, 5], [5, 8], [10, 16]]
+
+[ensemble]
+pop_tolerance = 0.01
+# ReCom region surcharge: a weight > 0 discourages splitting counties.
+county_surcharge = 0.5
+burn_in = 500
