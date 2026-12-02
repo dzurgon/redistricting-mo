@@ -23,6 +23,7 @@ import argparse
 import json
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import geopandas as gpd
@@ -52,6 +53,9 @@ def fetch(cfg: dict, url: str, fname: str) -> Path:
     req = urllib.request.Request(url, headers={"User-Agent": "redistricting-analysis/0.1"})
     with urllib.request.urlopen(req) as r, open(dest, "wb") as f:
         f.write(r.read())
+    if dest.suffix == ".zip" and not zipfile.is_zipfile(dest):
+        dest.unlink()
+        raise SystemExit(f"{url} did not return a zip file (server error?); try again later")
     return dest
 
 

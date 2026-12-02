@@ -256,3 +256,8 @@ table.mini th { color: var(--text-secondary); font-weight: 500; border-bottom: 1
 .foot { max-width: 720px; margin: 64px auto 0; padding: 24px 16px 48px; border-top: 1px solid var(--rule); font: 13px var(--sans); color: var(--text-secondary); }
 .map-pair.zoomed .district-lines path { stroke-width: 2.6; }
 .map-pair.zoomed .district-labels text { font-size: 16px; }
+@media (max-width: 480px) {
+  .election-picker span { display: none; }
+  .brand { white-space: nowrap; }
+  body { font-size: 18px; }
+}
