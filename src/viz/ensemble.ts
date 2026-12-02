@@ -49,11 +49,12 @@ export function mountEnsemble(root: HTMLElement, data: StateBundle, ens: Ensembl
     const share = (k: string) => (E.seats[k] ?? 0) / ens.n_plans;
     summary.innerHTML = r25 && r22 ? `
       Across <b>${fmtInt(ens.n_plans)}</b> computer-drawn plans, Democrats win
-      ${Object.keys(E.seats).sort().map((k) => `<b>${k}</b> seat${k === "1" ? "" : "s"} in ${pct(share(k), 1)}`).join(", ")} of them.
+      ${Object.keys(E.seats).sort().map((k) => `<b>${k}</b> seat${k === "1" ? "" : "s"} in ${share(k) < 0.001 ? "<0.1%" : pct(share(k), 1)}`).join(", ")} of them.
       The 2022 map's ${seats22} Democratic seat${seats22 === 1 ? "" : "s"} is ${share(String(seats22)) > 0.5 ? "the typical outcome" : "a less common outcome"};
       the 2025 map's ${seats25} occurs in <b>${pct(share(String(seats25)), 1)}</b> of plans.
       The 2025 map's efficiency gap is larger than in ${pctPhrase(r25.efficiency_gap.below)} of the ensemble
-      (2022 map: ${pctPhrase(r22.efficiency_gap.below)}).` : "";
+      (2022 map: ${pctPhrase(r22.efficiency_gap.below)}).
+      ${extremeRank(r25.per_rank, enacted["2025"].elections[e].sorted_shares, meta.n_districts)}` : "";
     methods.textContent = `Ensemble: ${fmtInt(ens.n_plans)} plans from ${ens.n_chains} independent ReCom chains `
       + `(${ens.burn_in} burn-in steps each), districts within ±${(ens.pop_tolerance * 100).toFixed(0)}% of ideal population, `
       + `contiguous, with a county-preservation surcharge of ${ens.county_surcharge}. Generated ${ens.generated.slice(0, 10)}.`;
@@ -61,6 +62,25 @@ export function mountEnsemble(root: HTMLElement, data: StateBundle, ens: Ensembl
   onResize(box, draw);
   store.on(draw);
   onThemeChange(draw);
+}
+
+/** Sentence about the 2025 map's most extreme district rank relative to the ensemble. */
+function extremeRank(per: { below: number; at_or_below: number }[], shares: number[], n: number): string {
+  let best = 0, bestScore = -1;
+  per.forEach((r, i) => {
+    const score = Math.max(r.below, 1 - r.at_or_below);
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  const r = per[best];
+  const high = r.below >= 1 - r.at_or_below;
+  const pos = best === n - 1 ? "most Democratic" : best === 0 ? "most Republican"
+    : best >= n / 2 ? `${ordinal(n - best)}-most Democratic` : `${ordinal(best + 1)}-most Republican`;
+  const frac = high ? r.below : 1 - r.at_or_below;
+  return `Most telling, the 2025 map's ${pos} district (${pct(shares[best])} Democratic) is
+    <b>${high ? "more" : "less"} Democratic than in ${frac >= 1 ? "every one" : pctPhrase(frac)}</b> of the computer-drawn plans.`;
+}
+function ordinal(k: number) {
+  return k === 2 ? "second" : k === 3 ? "third" : k === 4 ? "fourth" : `${k}th`;
 }
 
 function drawBoxes(node: HTMLElement, E: Ensemble["elections"][string], enacted: Ensemble["enacted"], e: string, n: number) {
