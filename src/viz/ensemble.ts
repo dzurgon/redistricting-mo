@@ -107,7 +107,7 @@ export function mountVariantTable(root: HTMLElement, data: StateBundle, ensemble
         el("td", { class: "num" }, `${seatWord(mode[0])} (${pct(mode[1] / ens.n_plans, 0)})`),
         el("td", { class: "num" }, pct((E.seats[String(s25)] ?? 0) / ens.n_plans, 1)),
         el("td", { class: "num" }, pctPhrase(r25.efficiency_gap.below)),
-        el("td", { class: "num" }, `more extreme than ${pctPhrase(ext)}`),
+        el("td", { class: "num" }, `beyond ${pctPhrase(ext)} of plans`),
         ...(cityPlace ? [el("td", { class: "num" }, w ? pct(w.kept_whole, 1) : "not tracked")] : []),
       );
     });

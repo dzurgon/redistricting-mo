@@ -3,7 +3,21 @@
     "id": "county",
     "label": "Counties only",
     "description": "Equal population, contiguous, mild preference for whole counties. Cities are not protected.",
-    "n_plans": 412000,
+    "n_plans": 500000,
     "file": "ensemble_county.json"
+  },
+  {
+    "id": "places",
+    "label": "Protect cities under 40% of a district",
+    "description": "Every incorporated city or village with at most 40% of a district's population is kept whole. St. Louis city is protected; Kansas City (66% of a district) is not.",
+    "n_plans": 225000,
+    "file": "ensemble_places.json"
+  },
+  {
+    "id": "places_kc",
+    "label": "Also protect Kansas City",
+    "description": "As above, and Kansas City is also kept whole in a single district.",
+    "n_plans": 225000,
+    "file": "ensemble_places_kc.json"
   }
 ]
