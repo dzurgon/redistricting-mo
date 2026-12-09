@@ -18,6 +18,11 @@ file = "vtd.csv"
 url = "https://www2.census.gov/geo/tiger/TIGER2020PL/LAYER/VTD/2020/tl_2020_29_vtd20.zip"
 file = "vtd20.zip"
 
+# Block-level population, VTD and Census Place (PL 94-171 geographic header).
+[sources.pl94]
+url = "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Missouri/mo2020.pl.zip"
+file = "pl.zip"
+
 [[plans]]
 id = "2022"
 label = "2022 map"
@@ -101,12 +106,32 @@ name = "Columbia"
 lon = -92.33
 lat = 38.95
 
-[grid]
-# Gridlandia-style abstractions: rows x cols of equal-population cells.
-sizes = [[5, 5], [5, 8], [10, 16]]
+[census_places]
+# An incorporated city/village is "protected" when its population is at most this
+# share of a full district (the rule from the professor's notes). Kansas City (66%)
+# is above it; St. Louis city (39%) is below it.
+protect_max_frac = 0.4
+# Places tracked in every ensemble (how many districts touch them).
+watch = ["2938000", "2965000"]  # Kansas City, St. Louis city
 
 [ensemble]
 pop_tolerance = 0.01
 # ReCom region surcharge: a weight > 0 discourages splitting counties.
 county_surcharge = 0.5
 burn_in = 500
+
+# Ensemble variants. Each writes public/data/<state>/ensemble_<id>.json.
+[ensemble.variants.county]
+label = "Counties only"
+description = "Equal population, contiguous, mild preference for whole counties. Cities are not protected."
+
+[ensemble.variants.places]
+label = "Protect cities under 40% of a district"
+description = "Every incorporated city or village with at most 40% of a district's population is kept whole. St. Louis city is protected; Kansas City (66% of a district) is not."
+protect_places = true
+
+[ensemble.variants.places_kc]
+label = "Also protect Kansas City"
+description = "As above, and Kansas City is also kept whole in a single district."
+protect_places = true
+protect_extra = ["2938000"]

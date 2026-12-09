@@ -6,3 +6,4 @@ analysis/raw/
 analysis/build/*/ensemble/
 __pycache__/
 *.pyc
+logs/

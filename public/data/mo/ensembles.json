@@ -1,0 +1,9 @@
+[
+  {
+    "id": "county",
+    "label": "Counties only",
+    "description": "Equal population, contiguous, mild preference for whole counties. Cities are not protected.",
+    "n_plans": 412000,
+    "file": "ensemble_county.json"
+  }
+]

@@ -14,6 +14,10 @@ file = "vtd.csv"
 url = "https://www2.census.gov/geo/tiger/TIGER2020PL/LAYER/VTD/2020/tl_2020_48_vtd20.zip"
 file = "vtd20.zip"
 
+[sources.pl94]
+url = "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Texas/tx2020.pl.zip"
+file = "pl.zip"
+
 [[plans]]
 id = "2022"
 label = "2022 map"
@@ -88,11 +92,19 @@ name = "San Antonio"
 lon = -98.49
 lat = 29.42
 
-[grid]
-# 38 districts: 6x6 is the coarse Gridlandia view; finer grids show more structure.
-sizes = [[6, 6], [10, 19], [20, 38]]
+[census_places]
+protect_max_frac = 0.4
+# Houston, San Antonio, Dallas, Austin, Fort Worth, El Paso: all above 40% of a district.
+watch = ["4835000", "4865000", "4819000", "4805000", "4827000", "4824000"]
 
 [ensemble]
 pop_tolerance = 0.01
 county_surcharge = 0.5
 burn_in = 1000
+
+# Texas's 2025 map targeted coalition districts in cities far larger than 40% of a
+# district, which no city-preservation rule could keep whole, so Texas uses the
+# original county-only ensemble.
+[ensemble.variants.county]
+label = "Counties only"
+description = "Equal population, contiguous, mild preference for whole counties. Cities are not protected."

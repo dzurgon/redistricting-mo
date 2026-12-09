@@ -4,17 +4,25 @@ import * as d3 from "d3";
 // A tiny shared store so every figure follows the same election selector.
 
 type Listener = () => void;
-export const store = {
-  election: "comp",
-  listeners: new Set<Listener>(),
-  set(patch: Partial<{ election: string }>) {
-    Object.assign(this, patch);
-    this.listeners.forEach((l) => l());
-  },
-  on(l: Listener) {
-    this.listeners.add(l);
-  },
-};
+export interface Store {
+  election: string;
+  set(patch: Partial<{ election: string }>): void;
+  on(l: Listener): void;
+}
+/** One store per state section, so each section's figures follow its own election menu. */
+export function makeStore(election = "comp"): Store {
+  const listeners = new Set<Listener>();
+  return {
+    election,
+    set(patch) {
+      Object.assign(this, patch);
+      listeners.forEach((l) => l());
+    },
+    on(l) {
+      listeners.add(l);
+    },
+  };
+}
 
 // ---------------------------------------------------------------- theme
 

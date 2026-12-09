@@ -110,20 +110,127 @@
       "lat": 38.95
     }
   ],
-  "grid_sizes": [
-    [
-      5,
-      5
+  "census_places": {
+    "protect_max_frac": 0.4,
+    "n_incorporated": 945,
+    "n_protected_by_rule": 944,
+    "largest": [
+      {
+        "place": "2938000",
+        "name": "Kansas City city",
+        "pop": 508090,
+        "frac_of_district": 0.660402510969692,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0008325296699403
+      },
+      {
+        "place": "2965000",
+        "name": "St. Louis city",
+        "pop": 301578,
+        "frac_of_district": 0.39198344477005603,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0
+      },
+      {
+        "place": "2970000",
+        "name": "Springfield city",
+        "pop": 169176,
+        "frac_of_district": 0.21989067920212682,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 0.9825270723979761
+      },
+      {
+        "place": "2915670",
+        "name": "Columbia city",
+        "pop": 126254,
+        "frac_of_district": 0.16410175091020782,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 0.9996990194370079
+      },
+      {
+        "place": "2935000",
+        "name": "Independence city",
+        "pop": 123011,
+        "frac_of_district": 0.15988658166248654,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 0.9996097909943014
+      },
+      {
+        "place": "2941348",
+        "name": "Lee's Summit city",
+        "pop": 101108,
+        "frac_of_district": 0.13141761711335317,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0141037306642402
+      },
+      {
+        "place": "2954074",
+        "name": "O'Fallon city",
+        "pop": 91316,
+        "frac_of_district": 0.11869022356611703,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.1328244776380918
+      },
+      {
+        "place": "2964550",
+        "name": "St. Joseph city",
+        "pop": 72473,
+        "frac_of_district": 0.09419856950049497,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0405530335435265
+      },
+      {
+        "place": "2964082",
+        "name": "St. Charles city",
+        "pop": 70493,
+        "frac_of_district": 0.09162501565822295,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0661484118990538
+      },
+      {
+        "place": "2906652",
+        "name": "Blue Springs city",
+        "pop": 58603,
+        "frac_of_district": 0.0761706948579127,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.042557548248383
+      },
+      {
+        "place": "2965126",
+        "name": "St. Peters city",
+        "pop": 57732,
+        "frac_of_district": 0.07503859112224658,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 0.9902307212637705
+      },
+      {
+        "place": "2924778",
+        "name": "Florissant city",
+        "pop": 52533,
+        "frac_of_district": 0.0682810626242808,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0
+      }
     ],
-    [
-      5,
-      8
-    ],
-    [
-      10,
-      16
+    "watch": [
+      {
+        "place": "2938000",
+        "name": "Kansas City city",
+        "pop": 508090,
+        "frac_of_district": 0.660402510969692,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0008325296699403
+      },
+      {
+        "place": "2965000",
+        "name": "St. Louis city",
+        "pop": 301578,
+        "frac_of_district": 0.39198344477005603,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0
+      }
     ]
-  ],
+  },
   "bounds": [
     -95.774704,
     35.995685,

@@ -1,0 +1,263 @@
+{
+  "state": "tx",
+  "name": "Texas",
+  "n_districts": 38,
+  "population": 29145505,
+  "ideal_pop": 766986.9736842106,
+  "n_precincts": 9007,
+  "plans": [
+    {
+      "id": "2022",
+      "label": "2022 map",
+      "short": "2022",
+      "description": "Enacted in 2021 (PLANC2193). Used for the 2022 and 2024 elections.",
+      "split_precinct_pop_share": 0.05430768826959766
+    },
+    {
+      "id": "2025",
+      "label": "2025 map (PLANC2333)",
+      "short": "2025",
+      "description": "Enacted mid-decade in the 89th Legislature, 2nd Called Session (August 2025).",
+      "split_precinct_pop_share": 0.06105706523184278
+    }
+  ],
+  "elections": [
+    {
+      "id": "comp",
+      "label": "Composite 2016\u201320"
+    },
+    {
+      "id": "pre20",
+      "label": "2020 President"
+    },
+    {
+      "id": "uss20",
+      "label": "2020 U.S. Senate"
+    },
+    {
+      "id": "uss18",
+      "label": "2018 U.S. Senate"
+    },
+    {
+      "id": "gov18",
+      "label": "2018 Governor"
+    },
+    {
+      "id": "pre16",
+      "label": "2016 President"
+    }
+  ],
+  "statewide": {
+    "comp": {
+      "dem": 4252747,
+      "rep": 4941055,
+      "share": 0.4625667119250541
+    },
+    "pre20": {
+      "dem": 5259259,
+      "rep": 5890552,
+      "share": 0.4716903911038352
+    },
+    "uss20": {
+      "dem": 4888883,
+      "rep": 5963163,
+      "share": 0.45050334104751644
+    },
+    "uss18": {
+      "dem": 4045581,
+      "rep": 4260411,
+      "share": 0.4870677711158142
+    },
+    "gov18": {
+      "dem": 3546565,
+      "rep": 4656159,
+      "share": 0.4323642836785508
+    },
+    "pre16": {
+      "dem": 3877843,
+      "rep": 4684837,
+      "share": 0.45287726307486864
+    }
+  },
+  "places": [
+    {
+      "name": "Houston",
+      "lon": -95.37,
+      "lat": 29.76
+    },
+    {
+      "name": "Dallas",
+      "lon": -96.8,
+      "lat": 32.78
+    },
+    {
+      "name": "Austin",
+      "lon": -97.74,
+      "lat": 30.27
+    },
+    {
+      "name": "San Antonio",
+      "lon": -98.49,
+      "lat": 29.42
+    }
+  ],
+  "census_places": {
+    "protect_max_frac": 0.4,
+    "n_incorporated": 1222,
+    "n_protected_by_rule": 1214,
+    "largest": [
+      {
+        "place": "4835000",
+        "name": "Houston city",
+        "pop": 2304580,
+        "frac_of_district": 3.004718566379275,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 0.97414583134454
+      },
+      {
+        "place": "4865000",
+        "name": "San Antonio city",
+        "pop": 1434625,
+        "frac_of_district": 1.8704685336555327,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 0.9984811361854143
+      },
+      {
+        "place": "4819000",
+        "name": "Dallas city",
+        "pop": 1304379,
+        "frac_of_district": 1.700653394065397,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0004116901606053
+      },
+      {
+        "place": "4805000",
+        "name": "Austin city",
+        "pop": 961855,
+        "frac_of_district": 1.2540695383387592,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.020389767688477
+      },
+      {
+        "place": "4827000",
+        "name": "Fort Worth city",
+        "pop": 918915,
+        "frac_of_district": 1.1980842328859973,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0053846111990772
+      },
+      {
+        "place": "4824000",
+        "name": "El Paso city",
+        "pop": 678815,
+        "frac_of_district": 0.8850411066818021,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 0.9990954825688885
+      },
+      {
+        "place": "4804000",
+        "name": "Arlington city",
+        "pop": 394266,
+        "frac_of_district": 0.5140452361350404,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0002460267940934
+      },
+      {
+        "place": "4817000",
+        "name": "Corpus Christi city",
+        "pop": 317863,
+        "frac_of_district": 0.4144307672829824,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.005212937649239
+      },
+      {
+        "place": "4858016",
+        "name": "Plano city",
+        "pop": 285494,
+        "frac_of_district": 0.3722279644837171,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0041401920881
+      },
+      {
+        "place": "4845000",
+        "name": "Lubbock city",
+        "pop": 257141,
+        "frac_of_district": 0.33526123496573484,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0012055642624085
+      },
+      {
+        "place": "4837000",
+        "name": "Irving city",
+        "pop": 256684,
+        "frac_of_district": 0.33466539694542946,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.0000311667264028
+      },
+      {
+        "place": "4841464",
+        "name": "Laredo city",
+        "pop": 255205,
+        "frac_of_district": 0.33273707214886133,
+        "protected_by_rule": true,
+        "vtd_pop_captured": 1.009752943711918
+      }
+    ],
+    "watch": [
+      {
+        "place": "4835000",
+        "name": "Houston city",
+        "pop": 2304580,
+        "frac_of_district": 3.004718566379275,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 0.97414583134454
+      },
+      {
+        "place": "4865000",
+        "name": "San Antonio city",
+        "pop": 1434625,
+        "frac_of_district": 1.8704685336555327,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 0.9984811361854143
+      },
+      {
+        "place": "4819000",
+        "name": "Dallas city",
+        "pop": 1304379,
+        "frac_of_district": 1.700653394065397,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0004116901606053
+      },
+      {
+        "place": "4805000",
+        "name": "Austin city",
+        "pop": 961855,
+        "frac_of_district": 1.2540695383387592,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.020389767688477
+      },
+      {
+        "place": "4827000",
+        "name": "Fort Worth city",
+        "pop": 918915,
+        "frac_of_district": 1.1980842328859973,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 1.0053846111990772
+      },
+      {
+        "place": "4824000",
+        "name": "El Paso city",
+        "pop": 678815,
+        "frac_of_district": 0.8850411066818021,
+        "protected_by_rule": false,
+        "vtd_pop_captured": 0.9990954825688885
+      }
+    ]
+  },
+  "bounds": [
+    -106.645646,
+    25.83716399999997,
+    -93.50803900000001,
+    36.50070399999996
+  ]
+}

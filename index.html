@@ -44,47 +44,69 @@
 
       <section id="gridlandia">
         <h2>A primer: Gridlandia</h2>
-        <p>Before looking at Missouri, start with a toy state. <a href="https://mggg.org/metagraph/">Gridlandia</a> is a 5×5 grid of 25 voters who must be split into 5 districts of 5. Here 10 voters (40%) vote Blue and 15 vote Red. The voters never change; only the lines do.</p>
+        <p>Before looking at Missouri, let's first consider a toy state: <a href="https://mggg.org/metagraph/">Gridlandia</a>. Here in Gridlandia, we have a 5×5 grid where 10 Blue voters occupy the left side and 15 Red voters the right. The 25 voters must be split into 5 districts of 5. Watch how drawing different districts gives different voting outcomes.</p>
         <div class="figure" id="fig-toy"></div>
-        <p>Two techniques do most of the work. <strong>Packing</strong> concentrates the other side's voters into a few districts they win by huge margins. <strong>Cracking</strong> spreads them thinly so they fall short everywhere. Both create <em>wasted votes</em>: any vote for a losing candidate, plus any vote for a winner beyond the 50% needed. The <strong>efficiency gap</strong> compares the two parties' wasted votes as a share of all votes cast.</p>
+        <p>Two techniques do most of the work. <strong>Packing</strong> concentrates the other side's voters into a few districts they win by huge margins. <strong>Cracking</strong> spreads them thinly so they fall short everywhere. Both create <em>wasted votes</em>. A wasted vote is any vote that does not help elect a candidate: every vote cast for a losing candidate, plus every vote for a winner beyond the 50% needed to win. The <strong>efficiency gap</strong> compares the two parties' wasted votes as a share of all votes cast.</p>
+        <p>Let's apply these models of packing and cracking to the recent Missouri redistricting.</p>
       </section>
 
       <section id="maps">
         <h2>Two maps of Missouri</h2>
         <p>Below, each precinct is shaded by its two-party vote, and the thick lines are congressional districts. Zoom in on Kansas City to see the central change: the 2022 map keeps most of the city in the 5th District, while the 2025 map divides it and joins each piece to large, heavily Republican rural areas.</p>
-        <div class="figure wide" id="fig-maps"></div>
+        <div class="figure wide" id="mo-maps"></div>
 
         <h3>The staircase</h3>
         <p>Sort each plan's districts from most Republican to most Democratic and plot their vote shares. Under the 2022 map, two districts sit far above the 50% line. Under the 2025 map, the Kansas City district drops below 50% and joins a cluster of Republican-leaning seats. Kansas City's Democratic voters are cracked.</p>
-        <div class="figure" id="fig-staircase"></div>
+        <div class="figure" id="mo-staircase"></div>
 
         <h3>By the numbers</h3>
         <p>Each metric summarizes the staircase differently. With the composite votes, the efficiency gap roughly doubles under the 2025 map (switch elections to see how this varies). The mean−median gap actually <em>shrinks</em>, because the median district moves closer to the mean once the Kansas City seat is pulled down into the pack. No single number is a verdict. And notice that even the 2022 map scores as Republican-leaning. Is that the map, or Missouri's geography? The ensemble below answers that.</p>
-        <div class="figure" id="fig-metrics"></div>
+        <div class="figure" id="mo-metrics"></div>
         <details class="figure">
           <summary>District-by-district detail (votes, race, compactness)</summary>
-          <div id="fig-district-table" class="tables"></div>
+          <div id="mo-district-table" class="tables"></div>
         </details>
-      </section>
-
-      <section id="mo-grid">
-        <h2>Missouri as Gridlandia</h2>
-        <p>Real maps are hard to compare by eye: rural districts are huge and urban districts are tiny, so geography hides where the people are. A Gridlandia abstraction fixes that. We fold Missouri into a grid of <em>equal-population</em> cells: first into horizontal bands with equal numbers of residents (north to south), then each band into equal-population cells (west to east). Each cell is shaded by how it votes and labeled with the district that holds most of its residents.</p>
-        <p>In the 5×5 version, every cell is about 4% of Missouri. Kansas City and St. Louis, nearly invisible on the real map, now take up whole cells. Under the 2022 map, the Kansas City cells in the upper left are labeled 5. Under the 2025 map, they belong to Districts 4 and 6, and the 5 moves south into redder cells. Switch to finer grids to see the same pattern in more detail.</p>
-        <div class="figure wide" id="fig-grid"></div>
       </section>
 
       <section id="outliers">
         <h2>Is the 2025 map an outlier?</h2>
         <p>Every metric above needs a baseline. Missouri's Democrats cluster in two cities, so even neutral maps tend to give them fewer seats than their vote share suggests. To separate geography from intent, we build an <strong>ensemble</strong>: a large set of valid maps drawn by a computer with no partisan data at all.</p>
         <p>We use <a href="https://gerrychain.readthedocs.io/">GerryChain</a>'s ReCom algorithm. Starting from a random valid map, it repeatedly merges two neighboring districts and splits them again along a random spanning tree. Every map it records has equal population (within 1%), contiguous districts, and a mild preference for keeping counties whole. Then we ask where the enacted maps fall among these neutral alternatives.</p>
-        <div class="figure wide" id="fig-ensemble"></div>
+        <div class="figure wide" id="mo-ensemble"></div>
         <p>Read the box plot one column at a time. The gray boxes show what neutral maps usually produce for the most Republican district, the second most, and so on. When an enacted map's markers sit above the boxes for the safest districts and below them for competitive ones, the plan is packing and cracking more than geography alone explains.</p>
+
+        <h3>What about cities?</h3>
+        <p>That first ensemble only tries to keep counties whole. Many redistricting rules also protect <em>cities</em>. A common version keeps every incorporated city or village in a single district if its population is at most 40% of a district. Larger cities cannot be required to stay whole, since they may hold more people than one district can.</p>
+        <p>In Missouri that rule draws a sharp line between the state's two Democratic cities. St. Louis city has 39% of a district's population, so the rule protects it. Kansas City has 66%, so the rule leaves it free to be divided. The 2025 map's strategy depends on exactly that gap.</p>
+        <div class="figure wide" id="mo-cities"></div>
+        <p>Neither map follows the 40% rule perfectly, and the 2022 map actually splits <em>more</em> small cities than the 2025 map does. Both keep St. Louis whole. The real difference is Kansas City: the 2022 map keeps most of it in one district, while the 2025 map divides it into three nearly equal pieces.</p>
+
+        <h3>Three ensembles, side by side</h3>
+        <p>So does protecting cities change the verdict? We generated two more ensembles with the same algorithm and the same rules, plus city protection. The first keeps every city under the 40% threshold whole, which protects St. Louis but leaves Kansas City free. The second also keeps Kansas City whole. Use the selector above the box plot to switch between them, or compare all three here.</p>
+        <div class="figure wide" id="mo-variants"></div>
+        <p>The histograms below ask a narrower question: how much of Kansas City ends up in a single district? A value of 100% means the city is whole. The markers show the two enacted maps.</p>
+        <div class="figure wide" id="mo-city-panel"></div>
       </section>
 
-      <section id="next">
-        <h2>Next: Texas and every state</h2>
-        <p>Missouri was not alone. Texas also redrew its map mid-decade before the 2026 midterms. The analysis pipeline behind this page treats the state as a parameter, so adding Texas, or any state, means supplying new input data, not writing new code.</p>
+      <section id="texas">
+        <h2>Texas: a different playbook</h2>
+        <p>Missouri was not alone. In August 2025 Texas also redrew its congressional map in the middle of the decade (PLANC2333, passed as HB 4). It began after a July 2025 letter from the U.S. Justice Department, which argued that four Houston- and Dallas-area "coalition districts," where no single minority group is a majority but several together are, were unconstitutional. The new map dismantled those districts and reworked others in Austin, San Antonio and South Texas.</p>
+        <p>That is a different mechanism from Kansas City. Houston, Dallas, San Antonio, Austin and Fort Worth each hold far more than 40% of a district, so no city-preservation rule could keep them whole, and both the 2022 and 2025 maps split every one of them. The Texas change is about which neighborhoods are grouped together, not whether a protectable city is divided. So for Texas we use the original county-only ensemble.</p>
+        <p class="note">Texas figures use their own election menu: <label><select id="tx-election" aria-label="Election used for Texas figures"></select></label></p>
+        <div class="figure wide" id="tx-maps"></div>
+        <h3>The Texas staircase</h3>
+        <div class="figure" id="tx-staircase"></div>
+        <h3>By the numbers</h3>
+        <div class="figure" id="tx-metrics"></div>
+        <h3>How the maps treat Texas's big cities</h3>
+        <div class="figure wide" id="tx-cities"></div>
+        <h3>Is the Texas map an outlier?</h3>
+        <div class="figure wide" id="tx-ensemble"></div>
+        <div class="figure wide" id="tx-city-panel"></div>
+        <details class="figure">
+          <summary>District-by-district detail for Texas</summary>
+          <div id="tx-district-table" class="tables"></div>
+        </details>
       </section>
 
       <section id="methods" class="methods">
@@ -92,12 +114,12 @@
         <ul>
           <li><b>Precincts and votes.</b> 2020 Census voting districts (VTDs) with population, voting-age population by race, and statewide election results (2016–2020) from the <a href="https://github.com/alarm-redist/census-2020">ALARM Project</a>, which reallocates <a href="https://dataverse.harvard.edu/dataverse/electionscience">VEST</a> precinct returns to 2020 VTDs.</li>
           <li><b>2022 map.</b> Census TIGER/Line 118th Congress districts.</li>
-          <li><b>2025 map.</b> HB 1 (2025) district shapefile from the Missouri Spatial Data Information Service (MSDIS).</li>
+          <li><b>2025 maps.</b> Missouri HB 1 (2025) from the Missouri Spatial Data Information Service (MSDIS). Texas PLANC2333 from the Texas Legislative Council.</li>
+          <li><b>Cities.</b> Census Places from the 2020 PL 94-171 redistricting file. Each census block carries its population, voting district and place. Enacted plans' city splits are measured at block level. In the ensembles, a protected city's precincts are merged into one unit that the algorithm cannot divide. A precinct belongs to a city when the city holds a majority of its residents. A city is protected when it is incorporated (not a census-designated place) and has at most 40% of a district's population.</li>
           <li><b>Assignment.</b> Each precinct is assigned to the district containing most of its area. Plans that split precincts are therefore approximated. <span id="split-note"></span></li>
           <li><b>Metrics.</b> Two-party vote shares. Efficiency gap = (Dem wasted − Rep wasted) ÷ total votes. Mean−median = mean district Dem share − median. Partisan bias uses a uniform swing to 50%. Positive values favor Republicans throughout. Compactness uses Polsby–Popper (4π·area / perimeter²) on the official district shapes.</li>
-          <li><b>Gridlandia grid.</b> Precincts are binned by population into equal-population rows (by latitude), then equal-population columns within each row (by longitude). Cells are labeled with the plurality district by population.</li>
-          <li><b>Ensemble.</b> ReCom Markov chains (GerryChain), several independent chains from random seed plans, with burn-in, ±1% population tolerance, contiguity, and a county surcharge. The ensemble uses no partisan data. Results are precomputed; this page only reads static JSON.</li>
-          <li><b>Code.</b> All analysis lives in <code>analysis/</code>: <code>build_state.py</code> (maps, metrics, grid) and <code>ensemble.py</code> (outlier analysis), driven by a per-state config file.</li>
+          <li><b>Ensembles.</b> ReCom Markov chains (GerryChain), many independent chains from random seed plans, with burn-in, ±1% population tolerance, contiguity, and a county surcharge. Missouri has three variants: counties only, cities under 40% kept whole, and cities plus Kansas City kept whole. Texas has counties only. The ensembles use no partisan data. Chains ran on two machines at once and were merged. This page only reads the precomputed JSON.</li>
+          <li><b>Code.</b> All analysis lives in <code>analysis/</code>: <code>build_state.py</code> (maps and metrics) and <code>ensemble.py</code> (outlier analysis), driven by a per-state config file.</li>
         </ul>
       </section>
     </article>

@@ -5,11 +5,10 @@
 
 Downloads raw inputs listed in states/<state>.toml (cached in raw/<state>/),
 assigns precincts (2020 VTDs) to each plan's districts, computes district
-and plan metrics, builds the Gridlandia-style grid abstractions, and writes:
+and plan metrics, measures Census Place (city) splits, and writes:
 
     public/data/<state>/meta.json        state, plans, elections, places
     public/data/<state>/plans.json       per-district stats + plan metrics
-    public/data/<state>/grid.json        equal-population grid abstractions
     public/data/<state>/districts_<plan>.geojson
     public/data/<state>/counties.geojson
     public/data/<state>/vtd.geojson      simplified precincts (for choropleth)
@@ -61,6 +60,10 @@ def fetch(cfg: dict, url: str, fname: str) -> Path:
 
 def read_vector(path: Path) -> gpd.GeoDataFrame:
     if path.suffix == ".zip":
+        with zipfile.ZipFile(path) as z:
+            shp = [n for n in z.namelist() if n.lower().endswith(".shp")]
+        if len(shp) == 1 and "/" in shp[0]:  # shapefile inside a folder in the zip
+            return gpd.read_file(f"zip://{path}!{shp[0]}")
         return gpd.read_file(f"zip://{path}")
     return gpd.read_file(path)
 
@@ -201,55 +204,6 @@ def plan_metrics(cfg, vtds, plan) -> dict:
     return out
 
 
-# ----------------------------------------------------------------- grid
-
-def build_grid(cfg, vtds: gpd.GeoDataFrame, rows: int, cols: int) -> dict:
-    """Gridlandia abstraction: slice the state into `rows` bands of equal population
-    (north to south), then each band into `cols` cells of equal population (west to east).
-    Every cell holds ~1/(rows*cols) of the population, like Gridlandia's equal voters."""
-    pts = vtds.geometry.representative_point()
-    df = pd.DataFrame({"x": pts.x, "y": pts.y, "pop": vtds["pop"].to_numpy()})
-    total = df["pop"].sum()
-
-    def equal_cuts(order_vals, weights, k):
-        order = np.argsort(order_vals, kind="stable")
-        cum = np.cumsum(weights[order])
-        tot = cum[-1]
-        # bin by cumulative population midpoint so each bin is ~tot/k
-        bins = np.minimum(((cum - weights[order] / 2) / tot * k).astype(int), k - 1)
-        out = np.empty(len(order_vals), dtype=int)
-        out[order] = bins
-        return out
-
-    row_idx = equal_cuts(-df["y"].to_numpy(), df["pop"].to_numpy(float), rows)
-    col_idx = np.zeros(len(df), dtype=int)
-    for r in range(rows):
-        m = row_idx == r
-        col_idx[m] = equal_cuts(df["x"].to_numpy()[m], df["pop"].to_numpy(float)[m], cols)
-
-    v = vtds.assign(_r=row_idx, _c=col_idx)
-    cells = []
-    for (r, c), sub in v.groupby(["_r", "_c"]):
-        cell = {
-            "r": int(r), "c": int(c),
-            "pop": int(round(sub["pop"].sum())),
-            "votes": {},
-            "plans": {},
-            "counties": sub.groupby("county_name")["pop"].sum().sort_values(ascending=False).head(3).index.tolist(),
-        }
-        for e in cfg["elections"]:
-            cell["votes"][e["id"]] = [round(float(sub[e["dem"]].sum())), round(float(sub[e["rep"]].sum()))]
-        for p in cfg["plans"]:
-            share = sub.groupby(f"plan_{p['id']}")["pop"].sum()
-            share = share[share > 0] / share.sum()
-            cell["plans"][p["id"]] = {
-                "district": share.idxmax(),
-                "mix": {k: round(float(s), 3) for k, s in share.sort_values(ascending=False).items()},
-            }
-        cells.append(cell)
-    return {"rows": rows, "cols": cols, "pop_per_cell": total / (rows * cols), "cells": cells}
-
-
 # ----------------------------------------------------------------- geo export
 
 def to_geojson(gdf: gpd.GeoDataFrame, path: Path, tolerance_m: float, precision: int = 4) -> None:
@@ -270,7 +224,7 @@ def build_graph(cfg, vtds: gpd.GeoDataFrame, out: Path) -> None:
     from gerrychain import Graph
     import networkx as nx
 
-    cols = ["GEOID20", "pop", "countyfp"] + [f"plan_{p['id']}" for p in cfg["plans"]]
+    cols = ["GEOID20", "pop", "countyfp", "place"] + [f"plan_{p['id']}" for p in cfg["plans"]]
     for e in cfg["elections"]:
         cols += [e["dem"], e["rep"]]
     cols = list(dict.fromkeys(cols))
@@ -334,6 +288,17 @@ def main() -> None:
         plan_info.append({**{k: p[k] for k in ("id", "label", "short", "description")},
                           "split_precinct_pop_share": split_pop})
 
+    census_places = None
+    if "pl94" in cfg["sources"]:
+        from places import build_place_layer
+        print(f"[{st}] census places (block level)")
+        src = cfg["sources"]["pl94"]
+        census_places = build_place_layer(cfg, vtds, plan_gdfs, fetch(cfg, src["url"], src["file"]))
+        write_json(BUILD_DIR / st / "places.json", {"protect_max_frac": census_places["protect_max_frac"],
+                                                    "all": census_places["all"]})
+    else:
+        vtds["place"] = ""
+
     statewide = {}
     for e in cfg["elections"]:
         d, r = vtds[e["dem"]].sum(), vtds[e["rep"]].sum()
@@ -350,7 +315,7 @@ def main() -> None:
         "elections": [{"id": e["id"], "label": e["label"]} for e in cfg["elections"]],
         "statewide": statewide,
         "places": cfg.get("places", []),
-        "grid_sizes": cfg["grid"]["sizes"],
+        "census_places": {k: v for k, v in census_places.items() if k not in ("all", "plan_splits")} if census_places else None,
         "bounds": list(vtds.to_crs(WGS84).total_bounds),
     }
     write_json(out / "meta.json", meta, compact=False)
@@ -362,12 +327,9 @@ def main() -> None:
             "districts": district_table(cfg, vtds, p, plan_gdfs[p["id"]]),
             "metrics": plan_metrics(cfg, vtds, p),
             "county_splits": county_splits(vtds, f"plan_{p['id']}"),
+            "place_splits": census_places["plan_splits"][p["id"]] if census_places else [],
         }
     write_json(out / "plans.json", plans)
-
-    print(f"[{st}] grids")
-    grids = {f"{r}x{c}": build_grid(cfg, vtds, r, c) for r, c in cfg["grid"]["sizes"]}
-    write_json(out / "grid.json", grids)
 
     print(f"[{st}] geometry")
     for pid, pg in plan_gdfs.items():

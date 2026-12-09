@@ -2,13 +2,13 @@
 // lean, district outlines on top, with a zoom to the metro areas.
 import * as d3 from "d3";
 import type { StateBundle } from "../data";
-import { el, fmtInt, hideTip, lean, onResize, onThemeChange, partyColor, pct, segmented, showTip, store } from "../util";
+import { el, fmtInt, hideTip, lean, onResize, onThemeChange, partyColor, pct, segmented, showTip } from "../util";
 
 type FC = GeoJSON.FeatureCollection;
 
 export function mountMapCompare(root: HTMLElement, data: StateBundle) {
   const { meta, vtd, vtdValues, counties, districts, plans } = data;
-  const views = [{ value: "state", label: meta.name }, ...meta.places.slice(0, 2).map((p) => ({ value: p.name, label: p.name }))];
+  const views = [{ value: "state", label: meta.name }, ...meta.places.map((p) => ({ value: p.name, label: p.name }))];
   let view = "state";
 
   const controls = el("div", { class: "controls" });
@@ -43,7 +43,7 @@ export function mountMapCompare(root: HTMLElement, data: StateBundle) {
     const width = panels[0].fig.clientWidth || 400;
     const height = Math.round(width * 0.86);
     const color = partyColor();
-    const e = store.election;
+    const e = data.store.election;
     const shares = vtdValues.share[e];
     const target = view === "state" ? (vtd as FC) : bboxFor(view)!;
     const projection = d3.geoConicConformal().parallels([36.5, 40.5]).rotate([92.5, 0]).fitSize([width, height], target as d3.ExtendedFeatureCollection);
@@ -60,7 +60,7 @@ export function mountMapCompare(root: HTMLElement, data: StateBundle) {
       (cap.querySelector(".sub") as HTMLElement).textContent = ` · ${m.dem_seats} Dem / ${meta.n_districts - m.dem_seats} Rep seats`;
       svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
       svg.selectAll("*").remove();
-      const clipId = `clip-${plan.id}`;
+      const clipId = `clip-${meta.state}-${plan.id}`;
       svg.append("clipPath").attr("id", clipId).append("rect").attr("width", width).attr("height", height);
       const g = svg.append("g").attr("clip-path", `url(#${clipId})`);
 
@@ -106,11 +106,16 @@ export function mountMapCompare(root: HTMLElement, data: StateBundle) {
         a.sx += xy[0] * w; a.sy += xy[1] * w; a.w += w; a.pts.push(xy);
         acc.set(d, a);
       });
-      const labels = [...acc.entries()].filter(([, a]) => a.pts.length >= 3).map(([d, a]) => {
+      const candidates = [...acc.entries()].filter(([, a]) => a.pts.length >= 3).map(([d, a]) => {
         const cx = a.sx / a.w, cy = a.sy / a.w;
         const best = d3.least(a.pts, (p) => (p[0] - cx) ** 2 + (p[1] - cy) ** 2)!;
-        return { d, x: best[0], y: best[1] };
-      });
+        return { d, x: best[0], y: best[1], w: a.w };
+      }).sort((p, q) => q.w - p.w);
+      // Skip labels that would collide with a larger district's label (dense metros).
+      const labels: typeof candidates = [];
+      for (const c of candidates) {
+        if (labels.every((l) => (l.x - c.x) ** 2 + (l.y - c.y) ** 2 > 18 ** 2)) labels.push(c);
+      }
       g.append("g").attr("class", "district-labels")
         .selectAll("text").data(labels).join("text")
         .attr("transform", (l) => `translate(${l.x},${l.y})`)
@@ -130,7 +135,7 @@ export function mountMapCompare(root: HTMLElement, data: StateBundle) {
   }
 
   onResize(grid, draw);
-  store.on(draw);
+  data.store.on(draw);
   onThemeChange(draw);
 }
 

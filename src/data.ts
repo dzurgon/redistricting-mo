@@ -1,3 +1,4 @@
+import { makeStore, type Store } from "./util";
 // Types + loaders for the precomputed JSON in public/data/<state>/.
 // URLs are built from Vite's BASE_URL so the site works under /redistricting-mo/.
 
@@ -16,7 +17,10 @@ export interface Meta {
   elections: Election[];
   statewide: Record<string, { dem: number; rep: number; share: number }>;
   places: Place[];
-  grid_sizes: [number, number][];
+  census_places: {
+    protect_max_frac: number; n_incorporated: number; n_protected_by_rule: number;
+    largest: CensusPlace[]; watch: CensusPlace[];
+  } | null;
   bounds: [number, number, number, number];
 }
 
@@ -41,21 +45,20 @@ export interface District {
   votes: Record<string, { dem: number; rep: number; share: number }>;
 }
 
+export interface PlaceSplit {
+  place: string; name: string; pop: number; frac_of_district: number;
+  protected_by_rule: boolean; pieces: Record<string, number>;
+}
+export interface CensusPlace {
+  place: string; name: string; pop: number; frac_of_district: number;
+  protected_by_rule: boolean; vtd_pop_captured: number;
+}
 export interface Plan {
+  place_splits: PlaceSplit[];
   districts: District[];
   metrics: Record<string, PlanMetrics>;
   county_splits: { n_split: number; counties: { county: string; fips: string; pieces: Record<string, number> }[] };
 }
-
-export interface GridCell {
-  r: number;
-  c: number;
-  pop: number;
-  votes: Record<string, [number, number]>;
-  plans: Record<string, { district: string; mix: Record<string, number> }>;
-  counties: string[];
-}
-export interface Grid { rows: number; cols: number; pop_per_cell: number; cells: GridCell[] }
 
 export interface VtdValues {
   geoid: string[];
@@ -68,32 +71,45 @@ export interface VtdValues {
 export interface Rank { below: number; at_or_below: number }
 export interface Hist { lo: number; hi: number; counts: number[] }
 export interface EnsembleElection {
-  ranks: { q: number[]; mean: number; hist: Hist }[];
+  ranks: { q: number[]; mean: number }[];
   seats: Record<string, number>;
   efficiency_gap: { q: number[]; hist: Hist };
   mean_median: { q: number[]; hist: Hist };
-  partisan_bias: { q: number[]; values: Record<string, number> };
+  partisan_bias: { q: number[] };
   sample: number[][];
   enacted_rank: Record<string, {
     dem_seats: Rank; efficiency_gap: Rank; mean_median: Rank; partisan_bias: Rank; per_rank: Rank[];
   }>;
 }
+export interface WatchStats {
+  n_districts: Record<string, number>;
+  max_share: { q: number[]; hist: Hist };
+  kept_whole: number;
+  enacted_rank: Record<string, { max_share: Rank }>;
+}
 export interface Ensemble {
   state: string;
+  variant: string;
+  label: string;
+  description: string;
   generated: string;
   n_plans: number;
   n_chains: number;
-  steps_per_chain: number[];
   pop_tolerance: number;
   county_surcharge: number;
   burn_in: number;
+  n_protected_places: number;
   quantiles: number[];
-  cut_edges: { q: number[]; hist: Hist };
   county_splits: Record<string, number>;
-  enacted: Record<string, { cut_edges: number; county_splits: number; elections: Record<string, PlanMetrics> }>;
-  enacted_rank_compactness: Record<string, { cut_edges: Rank; county_splits: Rank }>;
+  watch: { n_plans: number; places: Record<string, WatchStats> } | null;
+  enacted: Record<string, {
+    cut_edges: number; county_splits: number;
+    watch?: Record<string, { n_districts: number; max_share: number }>;
+    elections: Record<string, PlanMetrics>;
+  }>;
   elections: Record<string, EnsembleElection>;
 }
+export interface EnsembleIndexEntry { id: string; label: string; description: string; n_plans: number; file: string }
 
 type FC = GeoJSON.FeatureCollection;
 
@@ -116,9 +132,9 @@ export function load<T>(state: string, file: string): Promise<T> {
 }
 
 export interface StateBundle {
+  store: Store;
   meta: Meta;
   plans: Record<string, Plan>;
-  grid: Record<string, Grid>;
   vtd: FC;
   vtdValues: VtdValues;
   counties: FC;
@@ -127,24 +143,25 @@ export interface StateBundle {
 
 export async function loadState(state: string): Promise<StateBundle> {
   const meta = await load<Meta>(state, "meta.json");
-  const [plans, grid, vtd, vtdValues, counties, ...districts] = await Promise.all([
+  const [plans, vtd, vtdValues, counties, ...districts] = await Promise.all([
     load<Record<string, Plan>>(state, "plans.json"),
-    load<Record<string, Grid>>(state, "grid.json"),
     load<FC>(state, "vtd.geojson"),
     load<VtdValues>(state, "vtd_values.json"),
     load<FC>(state, "counties.geojson"),
     ...meta.plans.map((p) => load<FC>(state, `districts_${p.id}.geojson`)),
   ]);
   return {
-    meta, plans, grid, vtd, vtdValues, counties,
+    store: makeStore("comp"), meta, plans, vtd, vtdValues, counties,
     districts: Object.fromEntries(meta.plans.map((p, i) => [p.id, districts[i]])),
   };
 }
 
-export async function loadEnsemble(state: string): Promise<Ensemble | null> {
+/** All ensemble variants listed in ensembles.json (empty if none were generated). */
+export async function loadEnsembles(state: string): Promise<Ensemble[]> {
   try {
-    return await load<Ensemble>(state, "ensemble.json");
+    const idx = await load<EnsembleIndexEntry[]>(state, "ensembles.json");
+    return await Promise.all(idx.map((v) => load<Ensemble>(state, v.file)));
   } catch {
-    return null;
+    return [];
   }
 }

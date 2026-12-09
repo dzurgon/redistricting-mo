@@ -2,12 +2,12 @@
 // and the per-district table.
 import * as d3 from "d3";
 import type { StateBundle } from "../data";
-import { PLAN_STYLE, el, hideTip, lean, onResize, onThemeChange, pct, planColor, showTip, signedPct, store } from "../util";
+import { PLAN_STYLE, el, hideTip, lean, onResize, onThemeChange, pct, planColor, showTip, signedPct } from "../util";
 
 export function mountMetricCards(root: HTMLElement, data: StateBundle) {
   const { meta, plans } = data;
   const render = () => {
-    const e = store.election;
+    const e = data.store.election;
     const sw = meta.statewide[e];
     const rows = [
       { key: "seats", label: "Democratic seats", help: `Statewide Dem share: ${pct(sw.share)}, which is ${(sw.share * meta.n_districts).toFixed(1)} of ${meta.n_districts} seats if proportional`,
@@ -31,7 +31,7 @@ export function mountMetricCards(root: HTMLElement, data: StateBundle) {
     root.replaceChildren(table);
   };
   render();
-  store.on(render);
+  data.store.on(render);
   onThemeChange(render);
 }
 
@@ -43,7 +43,7 @@ export function mountStaircase(root: HTMLElement, data: StateBundle) {
   root.append(legend, fig);
 
   const draw = () => {
-    const e = store.election;
+    const e = data.store.election;
     const width = fig.clientWidth || 600;
     const height = Math.min(340, Math.max(240, width * 0.5));
     const m = { top: 16, right: 16, bottom: 40, left: 48 };
@@ -60,7 +60,7 @@ export function mountStaircase(root: HTMLElement, data: StateBundle) {
     svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`)
       .call(d3.axisLeft(y).ticks(6).tickFormat((d) => `${Math.round(+d * 100)}%`).tickSize(0).tickPadding(8)).call((g) => g.select(".domain").remove());
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - m.bottom})`)
-      .call(d3.axisBottom(x).tickFormat((i) => `${i + 1}`).tickSize(0).tickPadding(8)).call((g) => g.select(".domain").remove());
+      .call(d3.axisBottom(x).tickValues(d3.range(n).filter((i) => n <= 20 || i === 0 || (i + 1) % 5 === 0)).tickFormat((i) => `${i + 1}`).tickSize(0).tickPadding(8)).call((g) => g.select(".domain").remove());
     svg.append("text").attr("class", "axis-text").attr("x", (m.left + width - m.right) / 2).attr("y", height - 6).attr("text-anchor", "middle")
       .text("Districts, sorted from most Republican to most Democratic");
 
@@ -82,14 +82,14 @@ export function mountStaircase(root: HTMLElement, data: StateBundle) {
       el("span", { class: `swatch ${p.id === "2025" ? "diamond" : "dot"}`, style: `--c:${planColor(p.id)}` }), p.label)));
   };
   onResize(fig, draw);
-  store.on(draw);
+  data.store.on(draw);
   onThemeChange(draw);
 }
 
 export function mountDistrictTable(root: HTMLElement, data: StateBundle) {
   const { meta, plans } = data;
   const render = () => {
-    const e = store.election;
+    const e = data.store.election;
     const blocks = meta.plans.map((p) => {
       const P = plans[p.id];
       return el("div", { class: "table-wrap" },
@@ -116,6 +116,6 @@ export function mountDistrictTable(root: HTMLElement, data: StateBundle) {
     root.replaceChildren(...blocks);
   };
   render();
-  store.on(render);
+  data.store.on(render);
   onThemeChange(render);
 }

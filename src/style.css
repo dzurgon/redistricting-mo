@@ -261,3 +261,15 @@ table.mini th { color: var(--text-secondary); font-weight: 500; border-bottom: 1
   .brand { white-space: nowrap; }
   body { font-size: 18px; }
 }
+
+/* ------------------------------------------------------------ cities + variants */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.stat { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; }
+.stat-label { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text-secondary); }
+.stat-value { font-size: 34px; font-weight: 600; line-height: 1.1; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.variant-desc { margin: -4px 0 10px; }
+.compare-table td, .compare-table th { font-size: 14px; }
+.compare-table tbody th { min-width: 180px; }
+.city-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.note select { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 8px; margin-left: 4px; }
+.axis-text.tag { font-weight: 500; fill: var(--text-primary); }
