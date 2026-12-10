@@ -23,8 +23,8 @@
     <article>
       <header class="hero">
         <p class="kicker">A redistricting case study</p>
-        <h1>Redrawing Missouri</h1>
-        <p class="dek">In 2025, Missouri's legislature redrew the state's congressional map in the middle of the decade, a map voters then rejected. This article uses that fight to teach the tools of districting analysis: wasted votes, packing and cracking, Gridlandia-style abstractions, and ensembles of computer-drawn plans.</p>
+        <h1>2025 Missouri Redistricting Analysis</h1>
+        <p class="dek">Missouri joined the 'redistricting arms race' in 2025 when lawmakers passed a redrawn congressional map that would split the Kansas City area into three majority-Republican districts. Missouri's voters rejected the plan with Proposition A during the 2026 midterms. As more states redistrict more often, we ask: how are districts drawn to skew in a party's favor, and how can we use statistics to prove it?</p>
       </header>
 
       <section id="story">
@@ -43,7 +43,7 @@
       </section>
 
       <section id="gridlandia">
-        <h2>A primer: Gridlandia</h2>
+        <h2>Gerrymandering primer: Gridlandia</h2>
         <p>Before looking at Missouri, let's first consider a toy state: <a href="https://mggg.org/metagraph/">Gridlandia</a>. Here in Gridlandia, we have a 5×5 grid where 10 Blue voters occupy the left side and 15 Red voters the right. The 25 voters must be split into 5 districts of 5. Watch how drawing different districts gives different voting outcomes.</p>
         <div class="figure" id="fig-toy"></div>
         <p>Two techniques do most of the work. <strong>Packing</strong> concentrates the other side's voters into a few districts they win by huge margins. <strong>Cracking</strong> spreads them thinly so they fall short everywhere. Both create <em>wasted votes</em>. A wasted vote is any vote that does not help elect a candidate: every vote cast for a losing candidate, plus every vote for a winner beyond the 50% needed to win. The <strong>efficiency gap</strong> compares the two parties' wasted votes as a share of all votes cast.</p>
@@ -76,24 +76,24 @@
         <p>Read the box plot one column at a time. The gray boxes show what neutral maps usually produce for the most Republican district, the second most, and so on. When an enacted map's markers sit above the boxes for the safest districts and below them for competitive ones, the plan is packing and cracking more than geography alone explains.</p>
 
         <h3>What about cities?</h3>
-        <p>That first ensemble only tries to keep counties whole. Many redistricting rules also protect <em>cities</em>. A common version keeps every incorporated city or village in a single district if its population is at most 40% of a district. Larger cities cannot be required to stay whole, since they may hold more people than one district can.</p>
-        <p>In Missouri that rule draws a sharp line between the state's two Democratic cities. St. Louis city has 39% of a district's population, so the rule protects it. Kansas City has 66%, so the rule leaves it free to be divided. The 2025 map's strategy depends on exactly that gap.</p>
+        <p>That first ensemble keeps counties whole when it can, which is already more than Missouri requires. For congressional maps, the state constitution (Article III, section 45) asks only that districts be contiguous, compact and as nearly equal in population as possible. It says nothing about counties or cities. In May 2026 the Missouri Supreme Court rejected a challenge arguing that the 2025 map failed that standard. Missouri's state House and Senate maps are different: Article III, section 3 asks their lines to follow city and county boundaries where possible. Congressional maps get no such protection, so splitting Kansas City was legally open to the legislature.</p>
+        <p>So we test a hypothetical. Suppose Missouri did protect cities in congressional maps: every incorporated city or village stays in one district if its population is at most 40% of a district. Larger cities can't be required to stay whole, since they may hold more people than one district can. The 40% threshold is our choice for this test, not Missouri law. It draws a sharp line between the state's two Democratic cities. St. Louis city has 39% of a district's population, so the rule would protect it. Kansas City has 66%, so the rule would leave it free to be divided.</p>
         <div class="figure wide" id="mo-cities"></div>
-        <p>Neither map follows the 40% rule perfectly, and the 2022 map actually splits <em>more</em> small cities than the 2025 map does. Both keep St. Louis whole. The real difference is Kansas City: the 2022 map keeps most of it in one district, while the 2025 map divides it into three nearly equal pieces.</p>
+        <p>Neither enacted map would pass this hypothetical rule, and the 2022 map actually splits <em>more</em> small cities than the 2025 map does. Both keep St. Louis whole. The real difference is Kansas City: the 2022 map keeps most of it in one district, while the 2025 map divides it into three nearly equal pieces.</p>
 
         <h3>Three ensembles, side by side</h3>
-        <p>So does protecting cities change the verdict? We generated two more ensembles with the same algorithm and the same rules, plus city protection. The first keeps every city under the 40% threshold whole, which protects St. Louis but leaves Kansas City free. The second also keeps Kansas City whole. Use the selector above the box plot to switch between them, or compare all three here.</p>
+        <p>So does protecting cities change the verdict? We generated two more ensembles with the same algorithm and the same rules, plus city protection. The first applies the hypothetical 40% rule, which protects St. Louis but leaves Kansas City free. The second also keeps Kansas City whole. Use the selector above the box plot to switch between them, or compare all three here.</p>
         <div class="figure wide" id="mo-variants"></div>
         <p>The histograms below ask a narrower question: how much of Kansas City ends up in a single district? A value of 100% means the city is whole. The markers show the two enacted maps.</p>
         <div class="figure wide" id="mo-city-panel"></div>
-        <p>Here is the answer. Protecting St. Louis alone changes very little. Neutral maps still give Democrats just one seat about 14% of the time, and Kansas City is never kept whole. But in neutral maps the largest piece of Kansas City usually holds 50% to 75% of the city. The 2025 map's largest piece holds 41%, smaller than in 99.98% of these plans. Under the St. Louis rule the 2025 map is legal, but it splits Kansas City far more evenly than neutral maps do.</p>
-        <p>Once Kansas City is protected too, the 2025 map could not be drawn at all: it divides a protected city. Not one of 225,000 plans in that ensemble gives Democrats only one seat. About 65% give them two and 35% give them three. The 2022 map would not pass this rule either, since it puts 16% of Kansas City in the 6th District. The 2025 result depends on dividing Kansas City.</p>
+        <p>Here is the answer. Protecting St. Louis alone changes very little. Neutral maps still give Democrats just one seat about 14% of the time, and Kansas City is never kept whole. But in neutral maps the largest piece of Kansas City usually holds 50% to 75% of the city. The 2025 map's largest piece holds 41%, smaller than in 99.98% of these plans. A rule like this one would allow the 2025 map, but the map splits Kansas City far more evenly than neutral maps do.</p>
+        <p>Once Kansas City is protected too, the 2025 map is ruled out: it divides a protected city. Not one of 225,000 plans in that ensemble gives Democrats only one seat. About 65% give them two and 35% give them three. The 2022 map would not pass this rule either, since it puts 16% of Kansas City in the 6th District. The 2025 result depends on dividing Kansas City, which Missouri's congressional rules allow.</p>
       </section>
 
       <section id="texas">
         <h2>Texas: a different playbook</h2>
         <p>Missouri was not alone. In August 2025 Texas also redrew its congressional map in the middle of the decade (PLANC2333, passed as HB 4). It began after a July 2025 letter from the U.S. Justice Department, which argued that four Houston- and Dallas-area "coalition districts," where no single minority group is a majority but several together are, were unconstitutional. The new map dismantled those districts and reworked others in Austin, San Antonio and South Texas.</p>
-        <p>That is a different mechanism from Kansas City. Houston, Dallas, San Antonio, Austin and Fort Worth each hold far more than 40% of a district, so no city-preservation rule could keep them whole, and both the 2022 and 2025 maps split every one of them. The Texas change is about which neighborhoods are grouped together, not whether a protectable city is divided. So for Texas we use the original county-only ensemble.</p>
+        <p>That is a different mechanism from Kansas City. Houston, Dallas, San Antonio, Austin and Fort Worth each hold far more than 40% of a district, so even a rule like our hypothetical one would not keep them whole, and both the 2022 and 2025 maps split every one of them. The Texas change is about which neighborhoods are grouped together, not whether a protectable city is divided. So for Texas we use the original county-only ensemble.</p>
         <p class="note">Texas figures use their own election menu: <label><select id="tx-election" aria-label="Election used for Texas figures"></select></label></p>
         <div class="figure wide" id="tx-maps"></div>
         <h3>The Texas staircase</h3>
@@ -105,7 +105,7 @@
         <h3>Is the Texas map an outlier?</h3>
         <div class="figure wide" id="tx-ensemble"></div>
         <div class="figure wide" id="tx-city-panel"></div>
-        <p>In 400,000 county-preserving Texas plans, Democrats usually win 16 to 18 of 38 seats on the composite vote. The 2022 map's 14 seats is already at the low end: only 3.6% of neutral plans give Democrats 14 or fewer. The 2025 map's 11 seats never appears. The fewest in any plan is 12, and only 80 plans reach it. Texas got there by regrouping neighborhoods inside cities that every map splits anyway, not by cutting up a city a rule would protect.</p>
+        <p>In 400,000 county-preserving Texas plans, Democrats usually win 16 to 18 of 38 seats on the composite vote. The 2022 map's 14 seats is already at the low end: only 3.6% of neutral plans give Democrats 14 or fewer. The 2025 map's 11 seats never appears. The fewest in any plan is 12, and only 80 plans reach it. Texas got there by regrouping neighborhoods inside cities that every map splits anyway, not by cutting up a city that a rule like ours would protect.</p>
         <details class="figure">
           <summary>District-by-district detail for Texas</summary>
           <div id="tx-district-table" class="tables"></div>
@@ -118,10 +118,10 @@
           <li><b>Precincts and votes.</b> 2020 Census voting districts (VTDs) with population, voting-age population by race, and statewide election results (2016–2020) from the <a href="https://github.com/alarm-redist/census-2020">ALARM Project</a>, which reallocates <a href="https://dataverse.harvard.edu/dataverse/electionscience">VEST</a> precinct returns to 2020 VTDs.</li>
           <li><b>2022 map.</b> Census TIGER/Line 118th Congress districts.</li>
           <li><b>2025 maps.</b> Missouri HB 1 (2025) from the Missouri Spatial Data Information Service (MSDIS). Texas PLANC2333 from the Texas Legislative Council.</li>
-          <li><b>Cities.</b> Census Places from the 2020 PL 94-171 redistricting file. Each census block carries its population, voting district and place. Enacted plans' city splits are measured at block level. In the ensembles, a protected city's precincts are merged into one unit that the algorithm cannot divide. A precinct belongs to a city when the city holds a majority of its residents. A city is protected when it is incorporated (not a census-designated place) and has at most 40% of a district's population.</li>
+          <li><b>Cities.</b> Census Places from the 2020 PL 94-171 redistricting file. Each census block carries its population, voting district and place. Enacted plans' city splits are measured at block level. In the ensembles, a protected city's precincts are merged into one unit that the algorithm cannot divide. A precinct belongs to a city when the city holds a majority of its residents. Protection is a hypothetical rule, not Missouri law: a city is protected when it is incorporated (not a census-designated place) and has at most 40% of a district's population.</li>
           <li><b>Assignment.</b> Each precinct is assigned to the district containing most of its area. Plans that split precincts are therefore approximated. <span id="split-note"></span></li>
           <li><b>Metrics.</b> Two-party vote shares. Efficiency gap = (Dem wasted − Rep wasted) ÷ total votes. Mean−median = mean district Dem share − median. Partisan bias uses a uniform swing to 50%. Positive values favor Republicans throughout. Compactness uses Polsby–Popper (4π·area / perimeter²) on the official district shapes.</li>
-          <li><b>Ensembles.</b> ReCom Markov chains (GerryChain), many independent chains from random seed plans, with burn-in, ±1% population tolerance, contiguity, and a county surcharge. Missouri has three variants: counties only, cities under 40% kept whole, and cities plus Kansas City kept whole. Texas has counties only. The ensembles use no partisan data. Chains ran on two machines at once and were merged. This page only reads the precomputed JSON.</li>
+          <li><b>Ensembles.</b> ReCom Markov chains (GerryChain), many independent chains from random seed plans, with burn-in, ±1% population tolerance, contiguity, and a county surcharge. Missouri has three variants: counties only, a hypothetical rule keeping cities under 40% whole, and the same rule plus Kansas City kept whole. Texas has counties only. The ensembles use no partisan data. Chains ran on two machines at once and were merged. This page only reads the precomputed JSON.</li>
           <li><b>Code.</b> All analysis lives in <code>analysis/</code>: <code>build_state.py</code> (maps and metrics) and <code>ensemble.py</code> (outlier analysis), driven by a per-state config file.</li>
         </ul>
       </section>

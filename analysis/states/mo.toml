@@ -127,7 +127,7 @@ description = "Equal population, contiguous, mild preference for whole counties.
 
 [ensemble.variants.places]
 label = "Protect cities under 40% of a district"
-description = "Every incorporated city or village with at most 40% of a district's population is kept whole. St. Louis city is protected; Kansas City (66% of a district) is not."
+description = "Hypothetical rule (Missouri has none for Congress): every incorporated city or village with at most 40% of a district's population is kept whole. St. Louis city is protected; Kansas City (66% of a district) is not."
 protect_places = true
 
 [ensemble.variants.places_kc]
