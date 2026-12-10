@@ -1,4 +1,4 @@
-# Redrawing Missouri
+# 2025 Missouri Redistricting Analysis
 
 An interactive explainer of Missouri's 2025 mid-decade congressional map (HB 1),
 which voters rejected via Proposition A in November 2026. It compares the 2022 and
