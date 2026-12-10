@@ -2,8 +2,8 @@
 
 An interactive explainer of Missouri's 2025 mid-decade congressional map (HB 1),
 which voters rejected via Proposition A in November 2026. It compares the 2022 and
-2025 maps with vote and demographic metrics, folds the state into Gridlandia-style
-equal-population grids, and places both maps in a GerryChain ensemble.
+2025 maps with vote and demographic metrics and places both maps in GerryChain
+ensembles. A Texas section applies the same tools to Texas's 2025 map.
 
 Served as static files at `https://pustl.com/redistricting-mo/`.
 
@@ -11,9 +11,9 @@ Served as static files at `https://pustl.com/redistricting-mo/`.
 
 ```
 analysis/              Python pipeline (no runtime backend)
-  states/<st>.toml     per-state config: data URLs, plans, elections, grid sizes
-  build_state.py       maps, district + plan metrics, grids, geometry -> public/data/<st>/
-  ensemble.py          standalone GerryChain ReCom CLI -> public/data/<st>/ensemble.json
+  states/<st>.toml     per-state config: data URLs, plans, elections, ensemble rules
+  build_state.py       maps, district + plan metrics, city splits, geometry -> public/data/<st>/
+  ensemble.py          standalone GerryChain ReCom CLI -> public/data/<st>/ensemble_<variant>.json
   common.py            config loading + partisan metrics
   build/<st>/graph.json  precinct adjacency graph (input to ensemble.py)
 public/data/<st>/      precomputed JSON the site reads
