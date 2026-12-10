@@ -258,7 +258,9 @@ table.mini th { color: var(--text-secondary); font-weight: 500; border-bottom: 1
 .map-pair.zoomed .district-labels text { font-size: 16px; }
 @media (max-width: 480px) {
   .election-picker span { display: none; }
-  .brand { white-space: nowrap; }
+  .brand { min-width: 0; font-size: 14px; line-height: 1.2; }
+  .election-picker { flex-shrink: 0; }
+  .election-picker select { max-width: 44vw; }
   body { font-size: 18px; }
 }
 
