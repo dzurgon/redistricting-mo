@@ -17,6 +17,7 @@
   "devDependencies": {
     "@types/d3": "7.4.3",
     "@types/geojson": "^7946.0.16",
+    "parse5": "7.3.0",
     "typescript": "5.6.3",
     "vite": "6.3.5"
   }

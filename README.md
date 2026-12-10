@@ -45,6 +45,8 @@ npm run dev        # http://localhost:5173/redistricting-mo/
 npm run build      # -> dist/, base path /redistricting-mo/
 ```
 
+Editing the article text: with `npm run dev` running, click **Edit text** (bottom right, or ⌘E), click any paragraph, heading or list item and type. ⌘S writes the changed blocks straight into `index.html` (nothing else in the file is touched), then commit and deploy as usual. Enter is disabled so one block stays one block; add or remove whole paragraphs in `index.html` itself. The editor exists only in the dev server (`devtools/textEditorPlugin.ts`, `src/dev/textEditor.ts`) and is not in the built site.
+
 ## Adding a state
 
 Copy `analysis/states/mo.toml` to `analysis/states/<st>.toml`. Then point it at that
